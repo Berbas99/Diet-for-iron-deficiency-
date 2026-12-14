@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Iron-Smart Plan" />
+  <meta name="theme-color" content="#0f4c3a" />
+  <title>Iron-Smart Halal Nutrition &amp; Energy Plan (Age 17)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0f4c3a',
+            emeraldLight: '#e8f3ef',
+            warmCream: '#faf8f5',
+            ironCrimson: '#c0392b',
+            ironSoft: '#fdf2f1',
+            citrusGold: '#e67e22',
+            citrusSoft: '#fef6ed',
+            calmSlate: '#334155',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #faf8f5;
+      color: #334155;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Smooth tab & card transitions */
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background-color: #0f4c3a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 76, 58, 0.2);
+    }
+    .day-btn {
+      transition: all 0.2s ease;
+    }
+    .day-btn.active {
+      background-color: #c0392b;
+      color: #ffffff;
+      border-color: #c0392b;
+      box-shadow: 0 4px 12px rgba(192, 57, 43, 0.22);
+    }
+    .timeline-segment {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .timeline-segment:hover,
+    .timeline-segment.active-seg {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 76, 58, 0.14);
+    }
+    .grocery-item input:checked + span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1ede6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Print / Save PDF Optimization */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1e293b !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .plan-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+      }
+      .day-card {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================= STICKY TOP NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur-md border-b border-stone-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emeraldDeep flex items-center justify-center text-white shadow-sm shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                <path d="M12 13v4"></path>
+                <path d="M10 15h4"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-editorial text-lg sm:text-xl font-bold text-emeraldDeep leading-tight">
+                Iron-Smart Halal Nutrition &amp; Energy Plan
+              </h1>
+              <p class="text-xs text-slate-500 font-medium">
+                Age 17 &bull; Iron Deficiency Recovery &bull; 8–10 km Daily Walk &bull; 2x/wk Wrist-Safe Workouts &bull; 4x/wk One-Dish Cook
+              </p>
+            </div>
+          </div>
+          <!-- Mobile Print Button -->
+          <button onclick="window.print()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emerald-900 transition shadow-sm shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / PDF
+          </button>
+        </div>
+
+        <!-- Navigation Tabs + Desktop Print -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+          <nav class="flex items-center gap-1.5" aria-label="Main Sections">
+            <button data-tab="all" class="tab-btn active px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-stone-200/70">
+              All Overview
+            </button>
+            <button data-tab="rules" class="tab-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-stone-200/70">
+              1. Absorption Rules &amp; Gaps
+            </button>
+            <button data-tab="meals" class="tab-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-stone-200/70">
+              2. 5-Day Meal Plan
+            </button>
+            <button data-tab="matrix" class="tab-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-stone-200/70">
+              3. Food Matrix
+            </button>
+            <button data-tab="health" class="tab-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-stone-200/70">
+              4. Health Priorities
+            </button>
+            <button data-tab="science" class="tab-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-slate-700 hover:bg-stone-200/70">
+              5. Scientific Resources
+            </button>
+          </nav>
+          <button onclick="window.print()" class="hidden lg:inline-flex items-center gap-1.5 ml-2 px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-emeraldDeep text-xs font-semibold hover:bg-emeraldLight transition shadow-sm shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SUMMARY BANNER ================= -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+    <div class="bg-gradient-to-br from-[#0f4c3a] via-[#135c46] to-[#1a6b52] rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            100% Personalized Halal Profile &bull; Zero Disliked Foods
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-2">
+            High-Absorption Iron &amp; Calorie-Dense Recovery Program
+          </h2>
+          <p class="text-emerald-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Engineered for a 2-main-meal rhythm (Breakfast &amp; Dinner + optional mid-afternoon snack), 8–10 km daily walking, 2x/week wrist-safe workouts, and a strict <strong>One Dish at a Time</strong> cooking rule (4 single-pot/pan meals per week). Every meal maximizes iron bioavailability while keeping dairy and caffeine strictly in their safe gap window.
+          </p>
+        </div>
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xs text-emerald-200 font-medium">Daily Target</div>
+            <div class="text-xl font-bold mt-0.5">15+ mg Iron</div>
+            <div class="text-[11px] text-emerald-100/80">Paired w/ 75–100mg Vit C</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xs text-emerald-200 font-medium">Meal Rhythm</div>
+            <div class="text-xl font-bold mt-0.5">2 Main Meals</div>
+            <div class="text-[11px] text-emerald-100/80">+ Optional 2 PM Window</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xs text-emerald-200 font-medium">Cooking Rule</div>
+            <div class="text-xl font-bold mt-0.5">1 Dish / Time</div>
+            <div class="text-[11px] text-emerald-100/80">4x/wk &bull; Day 3 = Zero-Cook</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15">
+            <div class="text-xs text-emerald-200 font-medium">Activity Fuel</div>
+            <div class="text-xl font-bold mt-0.5">8–10 km/day</div>
+            <div class="text-[11px] text-emerald-100/80">+ 2x Wrist-Free Workouts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-10 flex-1">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: IRON ABSORPTION RULES & TIMING GAPS (MUST APPEAR FIRST!) -->
+    <!-- =================================================================== -->
+    <section id="sec-rules" class="plan-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-stone-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ironCrimson">Section 01 &bull; Core Science First</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-emeraldDeep">Iron Absorption Rules &amp; 24-Hour Timing Gaps</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+          Timing is just as important as food choice. Click any block in the 24-hour bar below to inspect the exact biochemical window.
+        </p>
+      </div>
+
+      <!-- Interactive 24-Hour Nutrient Timing Bar -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-ironCrimson"></span>
+            Interactive 24-Hour Nutrient Timing Bar
+          </h3>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+            <span class="inline-flex items-center gap-1.5 text-ironCrimson"><span class="w-3 h-3 rounded bg-ironCrimson inline-block"></span>Iron + Vit C Window</span>
+            <span class="inline-flex items-center gap-1.5 text-citrusGold"><span class="w-3 h-3 rounded bg-citrusGold inline-block"></span>Safe Calcium / Coffee Gap</span>
+            <span class="inline-flex items-center gap-1.5 text-emeraldDeep"><span class="w-3 h-3 rounded bg-emeraldDeep inline-block"></span>Recovery &amp; Hydration</span>
+          </div>
+        </div>
+
+        <!-- 4-Block Interactive Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4" id="timeline-bar">
+          <button type="button" onclick="selectTimeline(0)" id="tl-btn-0" class="timeline-segment active-seg text-left rounded-2xl p-4 bg-ironSoft border-2 border-ironCrimson cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-ironCrimson">08:30 AM</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ironCrimson text-white">Peak Absorption</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm">Breakfast: Iron + Vit C</div>
+            <div class="text-xs text-slate-600 mt-1">Lowest hepcidin. ZERO dairy, ZERO coffee/tea.</div>
+          </button>
+
+          <button type="button" onclick="selectTimeline(1)" id="tl-btn-1" class="timeline-segment text-left rounded-2xl p-4 bg-citrusSoft border-2 border-amber-300 cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-citrusGold">11:30 AM – 03:30 PM</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-citrusGold text-white">2–3h+ Safe Gap</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm">Calcium, Coffee &amp; Light Lunch</div>
+            <div class="text-xs text-slate-600 mt-1">Safe for Yogurt, Cheese, Milk, Iced Coffee &amp; Mint Tea.</div>
+          </button>
+
+          <button type="button" onclick="selectTimeline(2)" id="tl-btn-2" class="timeline-segment text-left rounded-2xl p-4 bg-ironSoft border-2 border-red-200 cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-ironCrimson">06:30 PM – 07:00 PM</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ironCrimson text-white">Heme + Non-Heme</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm">Dinner: Iron + Vit C</div>
+            <div class="text-xs text-slate-600 mt-1">Halal meat + legumes + Vit C. ZERO dairy/caffeine.</div>
+          </button>
+
+          <button type="button" onclick="selectTimeline(3)" id="tl-btn-3" class="timeline-segment text-left rounded-2xl p-4 bg-emeraldLight border-2 border-emerald-200 cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-emeraldDeep">09:00 PM+</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emeraldDeep text-white">Repair</span>
+            </div>
+            <div class="font-bold text-slate-900 text-sm">Hydration &amp; Recovery</div>
+            <div class="text-xs text-slate-600 mt-1">Plain water, nasal hydration, wrist/back rest.</div>
+          </button>
+        </div>
+
+        <!-- Dynamic Timeline Detail Box -->
+        <div id="timeline-detail" class="rounded-2xl bg-stone-50 border border-stone-200 p-4 text-sm text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-bold text-ironCrimson">08:30 AM — Morning Iron + Vitamin C Window:</span>
+            Morning blood hepcidin is at its daily lowest, making iron absorption ~37% higher than in the afternoon. Pair eggs, oats, hummus, or red kidney beans with bell peppers, kiwi, strawberries, or fresh lemonade. Strictly avoid yogurt, milk, cheese, iced coffee, and mint tea until at least 11:30 AM.
+          </div>
+        </div>
+      </div>
+
+      <!-- Five Science Rule Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rule 1: Vitamin C -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-citrusSoft text-citrusGold text-xs font-bold">Rule 1 &bull; Enhancer</span>
+              <span class="text-lg" aria-hidden="true">🍋</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Vitamin C Booster (With Every Iron Meal)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Aim for <strong>75–100 mg Vitamin C</strong> right inside Breakfast and Dinner. Ascorbic acid converts ferric (Fe³⁺) to absorbable ferrous (Fe²⁺) iron, boosting uptake by <strong>~30%+</strong> even against plant phytates.
+            </p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-500">
+            <strong class="text-emeraldDeep">Her Best Picks:</strong> Red/Yellow Bell Peppers, Broccoli, Kiwi, Strawberries, Guava, Whole Oranges, Lemon/Lime squeeze, Fresh Lemonade (Cherbet).
+          </div>
+        </div>
+
+        <!-- Rule 2: Calcium Gap -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-ironSoft text-ironCrimson text-xs font-bold">Rule 2 &bull; 2–3h Gap</span>
+              <span class="text-lg" aria-hidden="true">🥛</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Calcium Separation (2–3 Hours Away)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Calcium is the only nutrient known to inhibit <strong>both heme and non-heme iron</strong> absorption in the gut. Never combine dairy with iron-rich meals.
+            </p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-500">
+            <strong class="text-ironCrimson">Keep at 11:30 AM – 3:30 PM:</strong> Plain/Greek Yogurt, Mozzarella, Gouda, Cow's Milk, Lattes, Cheesecake.
+          </div>
+        </div>
+
+        <!-- Rule 3: Caffeine & Polyphenols -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-ironSoft text-ironCrimson text-xs font-bold">Rule 3 &bull; 1.5–2h+ Gap</span>
+              <span class="text-lg" aria-hidden="true">☕</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Caffeine &amp; Tannin Separation</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Polyphenols/tannins in <strong>Iced Coffee, Cold Brew, and Mint Tea (Atay)</strong> can slash non-heme iron absorption by <strong>50–66%</strong>. Keep them strictly in the mid-afternoon window.
+            </p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-500">
+            <strong class="text-ironCrimson">Note:</strong> Minimize <strong>Energy Drinks</strong> — they worsen headaches, dehydration, and nosebleeds.
+          </div>
+        </div>
+
+        <!-- Rule 4: Heme + Non-Heme Synergy -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emeraldLight text-emeraldDeep text-xs font-bold">Rule 4 &bull; Synergy</span>
+              <span class="text-lg" aria-hidden="true">🥩</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Heme + Non-Heme "MFP Factor"</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Animal heme iron (15–35% absorbed) unlocks plant non-heme iron (2–20% absorbed) via the <strong>Meat-Fish-Poultry (MFP) factor</strong>. Combining Halal meats with legumes/spinach multiplies total uptake.
+            </p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-500">
+            <strong class="text-emeraldDeep">Her Combos:</strong> Beef Liver (Kebda), Veal, Camel Meat, Chicken Thighs + Red Lentils, Spinach, Chickpeas, Red Kidney Beans, Oats.
+          </div>
+        </div>
+
+        <!-- Rule 5: Batch-Cook 4x/Week -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emeraldLight text-emeraldDeep text-xs font-bold">Rule 5 &bull; Practical Workflow</span>
+              <span class="text-lg" aria-hidden="true">🥘</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">"1 Dish at a Time" Batch Rule (4x/Week)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Never cook two dishes at once.</strong> Breakfasts are always zero-cook or a 5-minute single-pan item. Dinners are strictly <strong>one-pot or one-pan meals</strong> cooked 4 times a week (Days 1, 2, 4, and 5), with Day 1's soup doubled so <strong>Day 3 is a 100% Zero-Cook Reheat Day</strong> and Day 4's stew doubled for Day 6.
+            </p>
+          </div>
+          <div class="mt-3 pt-3 border-t border-stone-100 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200"><strong class="text-emeraldDeep block">Day 1</strong>🥘 1-Pot Soup (2x)</div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200"><strong class="text-emeraldDeep block">Day 2</strong>🍳 1-Pan Kebda</div>
+            <div class="bg-emeraldLight rounded-xl p-2 border border-emerald-200"><strong class="text-emeraldDeep block">Day 3</strong>♻️ Zero-Cook Reheat</div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200"><strong class="text-emeraldDeep block">Day 4</strong>🥘 1-Pot Stew (2x)</div>
+            <div class="bg-stone-50 rounded-xl p-2 border border-stone-200"><strong class="text-emeraldDeep block">Day 5</strong>🍳 1-Pan Chicken</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: 5-DAY MEAL PLAN (INTERACTIVE TABS + SHOW ALL TOGGLE)     -->
+    <!-- =================================================================== -->
+    <section id="sec-meals" class="plan-section space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ironCrimson">Section 02 &bull; Personalized Halal Menu</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-emeraldDeep">5-Day Iron-Smart Meal Plan</h2>
+        </div>
+        <div class="flex items-center gap-2 no-print">
+          <button id="toggle-all-days-btn" onclick="toggleAllDays()" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-slate-700 hover:bg-stone-100 transition shadow-sm">
+            Show All 5 Days
+          </button>
+        </div>
+      </div>
+
+      <!-- Day Selector Tabs -->
+      <div class="flex flex-wrap items-center gap-2 no-print" id="day-tabs">
+        <button onclick="selectDay(1)" id="day-tab-1" class="day-btn active px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-slate-700">
+          Day 1 <span class="font-normal opacity-85 hidden sm:inline">&bull; 🥘 One-Pot</span>
+        </button>
+        <button onclick="selectDay(2)" id="day-tab-2" class="day-btn px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-slate-700">
+          Day 2 <span class="font-normal opacity-85 hidden sm:inline">&bull; 🍳 One-Pan + 🏋️</span>
+        </button>
+        <button onclick="selectDay(3)" id="day-tab-3" class="day-btn px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-slate-700">
+          Day 3 <span class="font-normal opacity-85 hidden sm:inline">&bull; ⚡ Zero-Cook</span>
+        </button>
+        <button onclick="selectDay(4)" id="day-tab-4" class="day-btn px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-slate-700">
+          Day 4 <span class="font-normal opacity-85 hidden sm:inline">&bull; 🥘 One-Pot</span>
+        </button>
+        <button onclick="selectDay(5)" id="day-tab-5" class="day-btn px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold text-slate-700">
+          Day 5 <span class="font-normal opacity-85 hidden sm:inline">&bull; 🍳 One-Pan + 🏋️</span>
+        </button>
+      </div>
+
+      <!-- Rendered 5-Day Cards Container -->
+      <div id="meal-plan-container" class="space-y-6">
+        <!-- Populated cleanly via JS with custom inline SVG food illustrations on every meal card -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: PERSONALIZED FOOD MATRIX & CHECKABLE GROCERY LIST        -->
+    <!-- =================================================================== -->
+    <section id="sec-matrix" class="plan-section space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-stone-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ironCrimson">Section 03 &bull; Approved Preferences Only</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-emeraldDeep">Personalized Food Matrix &amp; Batch Grocery List</h2>
+        </div>
+        <p class="text-xs text-slate-500">
+          Strictly excludes: Tomato, Carrot, Fish/Seafood, Green/Brown Lentils, White Beans, Ginger, Soy Sauce, Vinegar, Green/Black Tea, Orange/Apple Juice, Chia/Flax/Pumpkin Seeds, Dark Chocolate.
+        </p>
+      </div>
+
+      <!-- 4 Color-Coded Food Matrix Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1: Iron Heroes -->
+        <div class="bg-white rounded-2xl p-5 border-t-4 border-t-ironCrimson border border-stone-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-ironCrimson text-sm uppercase tracking-wide">Iron Heroes</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-ironSoft text-ironCrimson font-semibold">Liked / Tolerated</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mt-3">
+            <li><strong>Heme (Animal):</strong> Beef Liver (Kebda), Veal (Young Beef), Camel Meat, Chicken Thighs, Ground Beef/Lamb (occasional).</li>
+            <li><strong>Non-Heme (Plant):</strong> Red Lentils, Spinach, Chickpeas, Hummus, Red Kidney Beans, Oats, Sesame Seeds (Jeljlane), Sunflower Seeds (Zerri'a), Dates &amp; Raisins.</li>
+            <li><strong>Eggs:</strong> Chicken Eggs (fast 1-pan base).</li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Vit C Boosters -->
+        <div class="bg-white rounded-2xl p-5 border-t-4 border-t-citrusGold border border-stone-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-citrusGold text-sm uppercase tracking-wide">Vit C Boosters</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-citrusSoft text-citrusGold font-semibold">Pair w/ Iron</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mt-3">
+            <li><strong>Veggies:</strong> Red &amp; Yellow Bell Peppers, Broccoli, Green/Red Cabbage.</li>
+            <li><strong>Whole Fruits:</strong> Whole Oranges, Mandarins, Kiwi, Strawberries, Guava, Mango, Pomegranate, Pineapple.</li>
+            <li><strong>Drinks &amp; Acid:</strong> Fresh squeezed Lemon/Lime, Homemade Lemonade (Cherbet).</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Safe-Gap Calcium / Caffeine -->
+        <div class="bg-white rounded-2xl p-5 border-t-4 border-t-emeraldDeep border border-stone-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-emeraldDeep text-sm uppercase tracking-wide">Safe-Gap Foods</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emeraldLight text-emeraldDeep font-semibold">11:30–3:30 PM</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mt-3">
+            <li><strong>Calcium (2–3h gap):</strong> Plain/Greek Yogurt, Mozzarella, Gouda, Cow's Milk, Milk/Yogurt Smoothies, Milk Chocolate.</li>
+            <li><strong>Caffeine/Tannins (2h+ gap):</strong> Iced Coffee, Cold Brew, Mint Tea (Atay), Latte.</li>
+            <li class="text-xs text-ironCrimson bg-ironSoft p-2 rounded-lg mt-2">
+              <strong>Limit:</strong> Energy Drinks (worsen headaches &amp; nosebleeds).
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 4: Strictly Excluded -->
+        <div class="bg-white rounded-2xl p-5 border-t-4 border-t-slate-600 border border-stone-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide">Strictly Excluded</h3>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">0% Used</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mt-3">
+            <li><strong>Produce:</strong> Fresh Tomatoes, Carrots, Sweet Potatoes, Zucchini, Eggplant, Mushrooms, Avocado.</li>
+            <li><strong>Proteins/Grains:</strong> Fish/Seafood, Green/Brown Lentils, White/Black/Fava Beans, Quinoa.</li>
+            <li><strong>Condiments/Drinks:</strong> Ginger, Cardamom, Soy Sauce, Vinegar, Pickles, Green/Black/Herbal Tea, Espresso, Orange/Apple Juice.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Checkable 5-Day Batch Grocery List -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-lg text-emeraldDeep">Interactive 5-Day Batch Grocery Checklist</h3>
+            <p class="text-xs text-slate-500">Check off items as you shop or add your own — progress saves automatically on your iPhone or laptop.</p>
+          </div>
+          <div class="flex items-center gap-3 no-print">
+            <span id="grocery-progress-text" class="text-xs font-bold text-emeraldDeep bg-emeraldLight px-3 py-1.5 rounded-full">0 / 0 items bought</span>
+            <button onclick="clearGroceryCheckmarks()" class="text-xs font-semibold text-slate-500 hover:text-ironCrimson underline">Clear Checkmarks</button>
+          </div>
+        </div>
+
+        <!-- Collapsible iPhone / GitHub Pages Persistence Tip -->
+        <details class="rounded-2xl bg-emeraldLight/70 border border-emerald-200/90 px-4 py-3 text-xs sm:text-sm text-slate-700 no-print">
+          <summary class="font-bold text-emeraldDeep cursor-pointer select-none flex items-center justify-between">
+            <span>📱 Using this on iPhone (GitHub Pages)</span>
+            <span class="text-[11px] font-semibold text-emerald-700">Tap to view</span>
+          </summary>
+          <p class="mt-2 leading-relaxed text-slate-700">
+            Open the GitHub Pages link in <strong>Safari</strong> (not Private Mode) &rarr; Tap the <strong>Share</strong> icon &rarr; Tap <strong>&ldquo;Add to Home Screen&rdquo;</strong>. It works just like a native iPhone app and saves all your grocery checkmarks, custom items, and active day locally on your iPhone automatically &mdash; no App Store or APK needed!
+          </p>
+        </details>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden no-print">
+          <div id="grocery-progress-bar" class="h-full bg-emeraldDeep transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Add Custom Grocery Item Form -->
+        <form onsubmit="addCustomGroceryItem(event)" class="flex flex-col sm:flex-row gap-2 no-print">
+          <input id="custom-grocery-input" type="text" placeholder="Add a custom grocery item (e.g., Extra Pita, Mint, Lemons)..." class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep bg-[#faf8f5]" />
+          <select id="custom-grocery-cat" class="px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm bg-[#faf8f5] text-slate-700 focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+            <option value="0">Meat &amp; Eggs</option>
+            <option value="1">Produce &amp; Vit C</option>
+            <option value="2">Pantry, Grains &amp; Legumes</option>
+            <option value="3">Safe-Gap Dairy &amp; Drinks</option>
+          </select>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs sm:text-sm font-semibold hover:bg-emerald-900 transition shadow-sm shrink-0">
+            + Add Item
+          </button>
+        </form>
+
+        <div id="grocery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: CLINICAL & HEALTH PRIORITY TRACKER                       -->
+    <!-- =================================================================== -->
+    <section id="sec-health" class="plan-section space-y-5">
+      <div class="border-b border-stone-200 pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-ironCrimson">Section 04 &bull; Symptom &amp; Safety Priorities</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-emeraldDeep">Clinical &amp; Health Priority Tracker</h2>
+      </div>
+
+      <!-- Urgent Priority Full-Width Banner -->
+      <div class="bg-ironSoft border-2 border-ironCrimson rounded-3xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ironCrimson text-white flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ironCrimson text-white text-[11px] font-bold uppercase tracking-wide">
+              Urgent Medical Priority
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Sudden 6 kg Weight Loss in 1 Week (Despite Eating a Lot)</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Losing 6 kg in a single week while eating generously — even with normal glucose and progesterone — is a <strong>major clinical red flag</strong> that cannot be explained by walking alone. Prompt medical evaluation is strongly recommended to check a <strong>full thyroid panel (TSH, Free T4)</strong>, <strong>malabsorption screening (celiac disease, IBD)</strong>, and a complete blood count (CBC) + ferritin + inflammatory markers.
+            </p>
+            <p class="text-xs sm:text-sm text-ironCrimson font-medium">
+              <strong>Nutritional Strategy in This Plan:</strong> To protect her weight and energy while she walks 8–10 km/day, every meal intentionally layers calorie-dense, iron-friendly foods: Peanut Butter, Olive Oil, Basmati Rice, Kesra/Pita, Dates, Eggs, and Halal meats.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Structured Symptom Awareness Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Card 1: Low Iron + Headaches & Fatigue -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-ironSoft text-ironCrimson flex items-center justify-center font-bold text-sm">1</span>
+            <h3 class="font-bold text-slate-900">Low Iron, Random Headaches &amp; Fatigue</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Low iron directly reduces oxygen delivery to the brain and working muscles, triggering random headaches, dizziness, and sluggish recovery during 8–10 km walks. This meal plan rebuilds dietary iron stores steadily; if her doctor prescribes an oral iron supplement, taking it <strong>in the morning with Vitamin C</strong> (and 2–3 hours away from coffee or dairy) maximizes absorption.
+          </p>
+        </div>
+
+        <!-- Card 2: Random Nosebleeds -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-citrusSoft text-citrusGold flex items-center justify-center font-bold text-sm">2</span>
+            <h3 class="font-bold text-slate-900">Random Nosebleeds (Epistaxis)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Keep a brief log of frequency and duration to share with her doctor, and ask to check <strong>platelets and coagulation</strong> alongside ferritin. Daily hydration (plain water, avoiding energy drinks) and nasal moisture help protect fragile nasal vessels — note that <strong>vaping directly dries and irritates nasal mucosa</strong>, making nosebleeds more frequent.
+          </p>
+        </div>
+
+        <!-- Card 3: Infected Wrist & Back Pain -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center font-bold text-sm">3</span>
+            <h3 class="font-bold text-slate-900">Infected Wrist &amp; Back Pain (Workout Adjustments)</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>Pause all wrist-loading exercises</strong> (push-ups, planks, heavy dumbbells, burpees) until the wrist infection is fully evaluated and medically cleared. Keep her 2x/week workouts (Days 2 &amp; 5) strictly <strong>wrist-free and back-safe</strong>: bodyweight squats, lunges, glute bridges, wall sits, walking, and gentle dead-bug/bird-dog core work on forearms only if pain-free.
+          </p>
+        </div>
+
+        <!-- Card 4: Vaping 2-3x/Week -->
+        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm">4</span>
+            <h3 class="font-bold text-slate-900">Vaping (2–3x / Week) &amp; Healing Impact</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Even occasional vaping (2–3x/week) delivers nicotine that <strong>constricts blood vessels</strong>, reducing blood flow and directly slowing the healing of her <strong>infected wrist</strong>. Vapor also dehydrates nasal passages (triggering nosebleeds) and can aggravate vascular headaches. Cutting back or pausing while healing will noticeably speed recovery.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: SCIENTIFIC RESOURCES & CITATIONS                         -->
+    <!-- =================================================================== -->
+    <section id="sec-science" class="plan-section space-y-5">
+      <div class="border-b border-stone-200 pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-ironCrimson">Section 05 &bull; Evidence-Based References</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-emeraldDeep">Scientific Resources &amp; Citations</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-emeraldDeep hover:shadow-md transition block">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emeraldDeep bg-emeraldLight px-2.5 py-0.5 rounded-full">NIH Clinical Reference</span>
+              <h3 class="font-bold text-slate-900 mt-2 group-hover:text-emeraldDeep transition">NIH Office of Dietary Supplements — Iron Fact Sheet for Health Professionals</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Covers teen female RDAs (<strong>15 mg/day for ages 14–18</strong>), heme vs. non-heme bioavailability, Vitamin C enhancement, and calcium separation guidelines.
+              </p>
+            </div>
+            <span class="text-emeraldDeep shrink-0 mt-1">↗</span>
+          </div>
+        </a>
+
+        <a href="https://pubmed.ncbi.nlm.nih.gov/37357807/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-emeraldDeep hover:shadow-md transition block">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-ironCrimson bg-ironSoft px-2.5 py-0.5 rounded-full">PubMed PMID 37357807</span>
+              <h3 class="font-bold text-slate-900 mt-2 group-hover:text-emeraldDeep transition">von Siebenthal et al., American Journal of Hematology (2023)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Human isotopic study proving <strong>80 mg Vitamin C increases iron absorption by +30%</strong>, coffee reduces it by <strong>54% (66% with breakfast)</strong>, and morning absorption is <strong>37% higher</strong> than afternoon due to lower hepcidin.
+              </p>
+            </div>
+            <span class="text-emeraldDeep shrink-0 mt-1">↗</span>
+          </div>
+        </a>
+
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9219084/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-emeraldDeep hover:shadow-md transition block">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-citrusGold bg-citrusSoft px-2.5 py-0.5 rounded-full">PMC9219084 Review</span>
+              <h3 class="font-bold text-slate-900 mt-2 group-hover:text-emeraldDeep transition">Piskin et al., ACS Omega (2022) — Iron Absorption: Factors, Limitations, and Improvement Methods</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Comprehensive review of iron bioavailability, enhancers (ascorbic acid, meat/MFP proteins), and dietary inhibitors (calcium, polyphenols/tannins, phytates).
+              </p>
+            </div>
+            <span class="text-emeraldDeep shrink-0 mt-1">↗</span>
+          </div>
+        </a>
+
+        <a href="https://ods.od.nih.gov/factsheets/Iron-Consumer/" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm hover:border-emeraldDeep hover:shadow-md transition block">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full">Practical Guide</span>
+              <h3 class="font-bold text-slate-900 mt-2 group-hover:text-emeraldDeep transition">NIH Office of Dietary Supplements — Iron Fact Sheet for Consumers</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Clear, everyday food pairing strategies for rebuilding iron stores safely through whole foods and smart meal combinations.
+              </p>
+            </div>
+            <span class="text-emeraldDeep shrink-0 mt-1">↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 border-t border-stone-200 text-center text-xs text-slate-500">
+    Iron-Smart Halal Nutrition &amp; Energy Plan (Age 17) &bull; Built for Laptop &amp; Mobile &bull; Print-Ready
+  </footer>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 3. 5-DAY MEAL PLAN DATA (STRICT ONE-DISH AT A TIME RULE)
+    // ---------------------------------------------------------
+    const MEAL_DAYS = [
+      {
+        day: 1,
+        cookStatus: 'Cook #1 — 🥘 One-Pot Dinner (Make 2 Portions)',
+        cookBadgeColor: 'bg-emeraldDeep text-white',
+        activityTag: '8–10 km Daily Walk',
+        activityBadgeColor: 'bg-emeraldLight text-emeraldDeep',
+        meals: [
+          {
+            slot: 'Breakfast • 08:30 AM (Main Meal 1)',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-emeraldLight text-emeraldDeep',
+            windowTag: 'Iron + Vit C Window • Zero Dairy/Coffee',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Hummus & Whole Wheat Pita with Red Bell Pepper',
+            svg: 'hummus',
+            details: 'Creamy Hummus paired with Whole Wheat Pita and crisp sliced Red Bell Pepper for instant Vitamin C iron enhancement.',
+            drink: 'Plain Water',
+            fruit: '2 Kiwis'
+          },
+          {
+            slot: 'Optional Afternoon • 01:30–02:30 PM',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-stone-100 text-slate-700',
+            windowTag: 'Calcium / Coffee Safe Window (2.5h+ Gap)',
+            windowColor: 'bg-citrusSoft text-citrusGold',
+            title: 'Plain Greek Yogurt with Honey & Banana',
+            svg: 'yogurtCoffee',
+            details: 'Plain Greek Yogurt drizzled with Honey and sliced Banana — safely spaced away from both iron meals.',
+            drink: 'Mint Tea (Atay) or Iced Coffee',
+            fruit: 'Banana (in bowl)'
+          },
+          {
+            slot: 'Dinner • 06:30 PM (Main Meal 2)',
+            cookBadge: '🥘 One-Pot Cook (Make 2 Portions)',
+            cookBadgeStyle: 'bg-emeraldDeep text-white',
+            windowTag: 'Plant Iron + Lemon Vit C • Save Half for Day 3',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Spiced Red Lentil & Spinach Soup',
+            svg: 'lentilSoup',
+            details: 'Red lentils, fresh spinach, red onion, garlic, cumin, paprika, olive oil, and freshly squeezed lemon simmered in one pot. Serve with ready Kesra or Pita. Save half for Day 3!',
+            drink: 'Plain Water',
+            fruit: 'Fresh Pomegranate (Romman)'
+          }
+        ]
+      },
+      {
+        day: 2,
+        cookStatus: 'Cook #2 — 🍳 One-Pan Dinner',
+        cookBadgeColor: 'bg-emeraldDeep text-white',
+        activityTag: '🏋️ Wrist-Safe Workout Day + 8–10 km Walk',
+        activityBadgeColor: 'bg-citrusSoft text-citrusGold',
+        meals: [
+          {
+            slot: 'Breakfast • 08:30 AM (Main Meal 1)',
+            cookBadge: '🍳 5-Min Single Pan',
+            cookBadgeStyle: 'bg-amber-100 text-amber-900',
+            windowTag: 'Iron + Vit C Window • Zero Dairy/Coffee',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Spinach & Egg Tortilla Wrap',
+            svg: 'omelette',
+            details: '2 eggs scrambled quickly in one pan with fresh spinach and black pepper, wrapped in a warm tortilla.',
+            drink: 'Plain Water',
+            fruit: 'Fresh Strawberries'
+          },
+          {
+            slot: 'Optional Afternoon • 01:30–02:30 PM',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-stone-100 text-slate-700',
+            windowTag: 'Pre-Workout + Calcium Safe Window (2–3h Gap)',
+            windowColor: 'bg-citrusSoft text-citrusGold',
+            title: 'Milk/Yogurt Mango Smoothie or Gouda Sandwich',
+            svg: 'panini',
+            details: 'Quick pre-workout energy: blend Milk/Yogurt with Mango OR have a simple Gouda Cheese sandwich (finish 2.5h+ before dinner).',
+            drink: 'Mango Smoothie or Plain Water',
+            fruit: 'Mango (in smoothie)'
+          },
+          {
+            slot: 'Dinner • 06:30 PM (Main Meal 2)',
+            cookBadge: '🍳 One-Pan Cook',
+            cookBadgeStyle: 'bg-emeraldDeep text-white',
+            windowTag: 'Top Heme Iron + Bell Pepper & Lemon Vit C',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Pan-Seared Halal Beef Liver (Kebda) & Bell Peppers',
+            svg: 'kebda',
+            details: 'Halal Beef Liver sautéed in one pan with red onion, garlic, red/yellow bell peppers, olive oil, cumin, paprika, and a fresh lemon squeeze. Serve with warm Pita Bread.',
+            drink: 'Plain Water',
+            fruit: 'Whole Mandarin'
+          }
+        ]
+      },
+      {
+        day: 3,
+        cookStatus: '⚡ Zero-Cook / Reheat Day',
+        cookBadgeColor: 'bg-citrusGold text-white',
+        activityTag: '8–10 km Daily Walk (Active Recovery)',
+        activityBadgeColor: 'bg-emeraldLight text-emeraldDeep',
+        meals: [
+          {
+            slot: 'Breakfast • 08:30 AM (Main Meal 1)',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-emeraldLight text-emeraldDeep',
+            windowTag: 'Water-Based Oats + Whole Orange Vit C',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Overnight or Quick Oats with Dates & Pistachios',
+            svg: 'oatmeal',
+            details: 'Oats made with water (NO milk!) topped with Deglet Nour Dates, Raisins, Pistachios, and Cinnamon.',
+            drink: 'Plain Water',
+            fruit: '1 Whole Orange'
+          },
+          {
+            slot: 'Optional Afternoon • 01:30–02:30 PM',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-stone-100 text-slate-700',
+            windowTag: 'Calcium / Coffee Safe Window',
+            windowColor: 'bg-citrusSoft text-citrusGold',
+            title: 'Iced Coffee or Mint Tea + Yogurt / Milk Chocolate',
+            svg: 'yogurtCoffee',
+            details: 'Enjoy your favorite Iced Coffee or Mint Tea (Atay) paired with Plain Yogurt or a piece of Milk Chocolate.',
+            drink: 'Iced Coffee or Mint Tea (Atay)',
+            fruit: 'Optional Grapes or Banana'
+          },
+          {
+            slot: 'Dinner • 06:30 PM (Main Meal 2)',
+            cookBadge: '♻️ Reheat Leftovers (Zero-Cook)',
+            cookBadgeStyle: 'bg-citrusGold text-white',
+            windowTag: 'Reheat Day 1 Soup + Fresh Vit C Crunch',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Reheated Red Lentil & Spinach Soup + Crunch Plate',
+            svg: 'reheat',
+            details: 'Reheat your Day 1 Red Lentil & Spinach Soup (add a fresh squeeze of lemon!) and serve with sliced Cucumber & Bell Pepper crunch.',
+            drink: 'Homemade Lemonade (Cherbet) or Water',
+            fruit: 'Fresh Strawberries'
+          }
+        ]
+      },
+      {
+        day: 4,
+        cookStatus: 'Cook #3 — 🥘 One-Pot Dinner (Make 2 Portions)',
+        cookBadgeColor: 'bg-emeraldDeep text-white',
+        activityTag: '8–10 km Daily Walk',
+        activityBadgeColor: 'bg-emeraldLight text-emeraldDeep',
+        meals: [
+          {
+            slot: 'Breakfast • 08:30 AM (Main Meal 1)',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-emeraldLight text-emeraldDeep',
+            windowTag: 'Calorie-Dense Iron + Kiwi Vit C',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Peanut Butter & Banana on Whole Wheat Bread',
+            svg: 'oatmeal',
+            details: 'Generous Peanut Butter & sliced Banana on Whole Wheat Bread, plus a handful of Sunflower Seeds (Zerri\'a) for extra iron and calories.',
+            drink: 'Plain Water',
+            fruit: '1 Kiwi'
+          },
+          {
+            slot: 'Optional Afternoon • 02:00 PM',
+            cookBadge: '⚡ Zero-Cook / No-Cook',
+            cookBadgeStyle: 'bg-stone-100 text-slate-700',
+            windowTag: 'Calcium Safe Window (3h Before Dinner)',
+            windowColor: 'bg-citrusSoft text-citrusGold',
+            title: 'Plain Yogurt with Honey & Walnuts/Almonds',
+            svg: 'yogurtCoffee',
+            details: 'Creamy Plain Yogurt with a drizzle of Honey and crunchy Walnuts or Almonds.',
+            drink: 'Plain Water or Mint Tea (Atay)',
+            fruit: 'Optional Dates'
+          },
+          {
+            slot: 'Dinner • 06:30 PM (Main Meal 2)',
+            cookBadge: '🥘 One-Pot Cook (Make 2 Portions)',
+            cookBadgeStyle: 'bg-emeraldDeep text-white',
+            windowTag: 'Heme + Legume Synergy • Save Extra for Day 6',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'One-Pot Veal & Chickpea Ras el Hanout Stew',
+            svg: 'tajine',
+            details: 'Tender Halal Veal (Young Beef), Chickpeas, Potatoes, Green Peas, Red Onion, Garlic & Ras el Hanout all simmered together in one pot. Save the extra portion for Day 6!',
+            drink: 'Plain Water',
+            fruit: 'Fresh Guava or Mandarin'
+          }
+        ]
+      },
+      {
+        day: 5,
+        cookStatus: 'Cook #4 — 🍳 One-Pan Dinner',
+        cookBadgeColor: 'bg-emeraldDeep text-white',
+        activityTag: '🏋️ Wrist-Safe Workout Day + 8–10 km Walk',
+        activityBadgeColor: 'bg-citrusSoft text-citrusGold',
+        meals: [
+          {
+            slot: 'Breakfast • 08:30 AM (Main Meal 1)',
+            cookBadge: '🍳 5-Min Single Pan',
+            cookBadgeStyle: 'bg-amber-100 text-amber-900',
+            windowTag: 'Iron + Bell Pepper & Tropical Vit C',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'Simple Egg & Bell Pepper Skillet',
+            svg: 'kidneySkillet',
+            details: 'Eggs cooked in one skillet with diced Red/Yellow Bell Peppers and black pepper, served with Whole Wheat Bread.',
+            drink: 'Plain Water',
+            fruit: 'Fresh Pineapple or Mango'
+          },
+          {
+            slot: 'Optional Afternoon • 01:30–02:30 PM',
+            cookBadge: '⚡ Quick Press / No-Cook',
+            cookBadgeStyle: 'bg-stone-100 text-slate-700',
+            windowTag: 'Pre-Workout + Calcium/Coffee Safe Window',
+            windowColor: 'bg-citrusSoft text-citrusGold',
+            title: 'Mozzarella/Gouda Panini + Mint Tea or Latte',
+            svg: 'panini',
+            details: 'Warm Mozzarella or Gouda Panini paired with Mint Tea (Atay) or a Latte (finish 2.5–3h before dinner).',
+            drink: 'Mint Tea (Atay) or Latte',
+            fruit: 'Optional Banana'
+          },
+          {
+            slot: 'Dinner • 07:00 PM (Main Meal 2)',
+            cookBadge: '🍳 One-Pan Cook',
+            cookBadgeStyle: 'bg-emeraldDeep text-white',
+            windowTag: 'Heme Iron + Broccoli & Lemon Vit C',
+            windowColor: 'bg-ironSoft text-ironCrimson',
+            title: 'One-Pan Chicken Thighs, Broccoli & Sweet Corn Skillet',
+            svg: 'stirfry',
+            details: 'Juicy Chicken Thighs seared in one pan with Broccoli, Sweet Corn, garlic, paprika, thyme, olive oil, and a fresh lemon finish. Serve with ready Basmati Rice or Pita.',
+            drink: 'Plain Water or Lemonade (Cherbet)',
+            fruit: 'Fresh Strawberries'
+          }
+        ]
+      }
+    ];
+
+    const DAY_STATE_KEY = 'iron_smart_halal_day_v2';
+    let currentDay = 1;
+    let showAllDays = false;
+
+    function loadDayState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DAY_STATE_KEY) || '{}');
+        if (saved.currentDay >= 1 && saved.currentDay <= 5) currentDay = saved.currentDay;
+        if (typeof saved.showAllDays === 'boolean') showAllDays = saved.showAllDays;
+      } catch (e) {}
+    }
+
+    function saveDayState() {
+      try {
+        localStorage.setItem(DAY_STATE_KEY, JSON.stringify({ currentDay, showAllDays }));
+      } catch (e) {}
+    }
+
+    function renderMealDays() {
+      const container = document.getElementById('meal-plan-container');
+      const daysToRender = showAllDays ? MEAL_DAYS : MEAL_DAYS.filter(d => d.day === currentDay);
+
+      container.innerHTML = daysToRender.map(d => `
+        <article class="day-card bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+          <!-- Day Header -->
+          <div class="bg-stone-50/90 px-5 sm:px-6 py-4 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-emeraldDeep text-white font-bold flex items-center justify-center text-sm">D${d.day}</span>
+              <div>
+                <h3 class="font-editorial text-xl font-bold text-slate-900">Day ${d.day} Plan</h3>
+                <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${d.cookBadgeColor}">${d.cookStatus}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${d.activityBadgeColor}">${d.activityTag}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Meal Cards Grid -->
+          <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-5">
+            ${d.meals.map(m => `
+              <div class="rounded-2xl border border-stone-200/90 bg-[#faf8f5]/60 p-4 flex flex-col justify-between hover:border-emeraldDeep/40 transition">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                      <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500">${m.slot}</div>
+                      <div class="flex flex-wrap gap-1.5 mt-1.5">
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${m.cookBadgeStyle}">${m.cookBadge}</span>
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${m.windowColor}">${m.windowTag}</span>
+                      </div>
+                    </div>
+                    ${SVG_ICONS[m.svg] || ''}
+                  </div>
+                  <h4 class="font-bold text-slate-900 text-base mb-1.5">${m.title}</h4>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${m.details}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-stone-200/70 space-y-1.5 text-xs">
+                  <div class="flex items-start gap-2">
+                    <span class="font-bold text-emeraldDeep shrink-0">🥤 Drink:</span>
+                    <span class="text-slate-700">${m.drink}</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="font-bold text-citrusGold shrink-0">🍊 Fruit:</span>
+                    <span class="text-slate-700">${m.fruit}</span>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function syncDayTabsUI() {
+      const btn = document.getElementById('toggle-all-days-btn');
+      if (btn) btn.textContent = showAllDays ? 'Show Single Day' : 'Show All 5 Days';
+      for (let i = 1; i <= 5; i++) {
+        const tab = document.getElementById(`day-tab-${i}`);
+        if (tab) tab.classList.toggle('active', !showAllDays && i === currentDay);
+      }
+    }
+
+    function selectDay(dayNum) {
+      currentDay = dayNum;
+      showAllDays = false;
+      saveDayState();
+      syncDayTabsUI();
+      renderMealDays();
+    }
+
+    function toggleAllDays() {
+      showAllDays = !showAllDays;
+      saveDayState();
+      syncDayTabsUI();
+      renderMealDays();
+    }
+
+    // ---------------------------------------------------------
+    // 4. INTERACTIVE GROCERY LIST (LOCALSTORAGE + CUSTOM ITEMS)
+    // ---------------------------------------------------------
+    const GROCERY_CATEGORIES = [
+      {
+        name: 'Meat & Eggs',
+        color: 'text-ironCrimson',
+        items: [
+          'Halal Beef Liver / Kebda (Day 2)',
+          'Halal Veal / Young Beef (2x batch, Day 4)',
+          'Halal Chicken Thighs (Day 5)',
+          'Chicken Eggs (12–18 pack)'
+        ]
+      },
+      {
+        name: 'Produce & Vit C',
+        color: 'text-emeraldDeep',
+        items: [
+          'Fresh Spinach (2 bags)',
+          'Red & Yellow Bell Peppers (6–8)',
+          'Broccoli (1–2 heads) & Sweet Corn',
+          'Potatoes, Green Peas, Cucumber, Red Onions & Garlic',
+          'Lemons (bag of 6–8)',
+          'Kiwis (4–6) & Fresh Strawberries',
+          'Whole Oranges, Mandarins & Guava',
+          'Pomegranate, Bananas, Mango / Pineapple'
+        ]
+      },
+      {
+        name: 'Pantry, Grains & Legumes',
+        color: 'text-citrusGold',
+        items: [
+          'Red Lentils (1 bag)',
+          'Chickpeas & Ready Hummus',
+          'Rolled Oats / Oatmeal',
+          'Whole Wheat Pita, Kesra, Bread & Tortillas',
+          'Ready Basmati Rice',
+          'Peanut Butter, Honey, Dates & Raisins',
+          'Pistachios, Walnuts/Almonds & Sunflower Seeds',
+          'Olive Oil, Cumin, Paprika, Ras el Hanout, Thyme, Cinnamon'
+        ]
+      },
+      {
+        name: 'Safe-Gap Dairy & Drinks',
+        color: 'text-slate-800',
+        items: [
+          'Plain / Greek Yogurt',
+          'Cow\'s Milk (for smoothies/latte)',
+          'Mozzarella & Gouda Cheese',
+          'Iced Coffee / Mint Tea (Atay)',
+          'Milk Chocolate (optional treat)'
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'iron_smart_halal_grocery_v2';
+    const CUSTOM_ITEMS_KEY = 'iron_smart_halal_custom_grocery_v2';
+
+    function loadCheckedState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCheckedState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadCustomItems() {
+      try {
+        return JSON.parse(localStorage.getItem(CUSTOM_ITEMS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomItems(items) {
+      try {
+        localStorage.setItem(CUSTOM_ITEMS_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function addCustomGroceryItem(e) {
+      e.preventDefault();
+      const input = document.getElementById('custom-grocery-input');
+      const catSelect = document.getElementById('custom-grocery-cat');
+      const text = (input.value || '').trim();
+      if (!text) return;
+      const customItems = loadCustomItems();
+      customItems.push({
+        id: 'custom_' + Date.now(),
+        catIdx: parseInt(catSelect.value, 10) || 0,
+        text
+      });
+      saveCustomItems(customItems);
+      input.value = '';
+      renderGroceryList();
+    }
+
+    function removeCustomGroceryItem(id) {
+      const customItems = loadCustomItems().filter(item => item.id !== id);
+      saveCustomItems(customItems);
+      const state = loadCheckedState();
+      delete state[id];
+      saveCheckedState(state);
+      renderGroceryList();
+    }
+
+    function renderGroceryList() {
+      const state = loadCheckedState();
+      const customItems = loadCustomItems();
+      const grid = document.getElementById('grocery-grid');
+      let total = 0;
+      let checked = 0;
+
+      grid.innerHTML = GROCERY_CATEGORIES.map((cat, cIdx) => {
+        const baseItemsHtml = cat.items.map((item, iIdx) => {
+          const id = `g_${cIdx}_${iIdx}`;
+          total++;
+          const isChecked = !!state[id];
+          if (isChecked) checked++;
+          return `
+            <label class="grocery-item flex items-start gap-2.5 cursor-pointer py-1 text-xs sm:text-sm text-slate-700 select-none">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleGroceryItem('${id}', this.checked)" class="mt-0.5 w-4 h-4 rounded border-stone-300 text-emeraldDeep focus:ring-emeraldDeep cursor-pointer shrink-0" />
+              <span>${item}</span>
+            </label>
+          `;
+        }).join('');
+
+        const catCustomItems = customItems.filter(ci => ci.catIdx === cIdx);
+        const customItemsHtml = catCustomItems.map(ci => {
+          total++;
+          const isChecked = !!state[ci.id];
+          if (isChecked) checked++;
+          return `
+            <div class="flex items-start justify-between gap-2 py-1">
+              <label class="grocery-item flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-700 select-none flex-1">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleGroceryItem('${ci.id}', this.checked)" class="mt-0.5 w-4 h-4 rounded border-stone-300 text-emeraldDeep focus:ring-emeraldDeep cursor-pointer shrink-0" />
+                <span>${ci.text}</span>
+              </label>
+              <button type="button" onclick="removeCustomGroceryItem('${ci.id}')" class="text-slate-400 hover:text-ironCrimson text-xs font-bold px-1 no-print" title="Remove item">&times;</button>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-[#faf8f5] rounded-2xl p-4 border border-stone-200/80">
+            <h4 class="font-bold text-xs uppercase tracking-wider ${cat.color} mb-2.5">${cat.name}</h4>
+            <div class="space-y-1">${baseItemsHtml}${customItemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('grocery-progress-text').textContent = `${checked} / ${total} items bought`;
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('grocery-progress-bar').style.width = `${pct}%`;
+    }
+
+    function toggleGroceryItem(id, isChecked) {
+      const state = loadCheckedState();
+      state[id] = isChecked;
+      saveCheckedState(state);
+      renderGroceryList();
+    }
+
+    function clearGroceryCheckmarks() {
+      saveCheckedState({});
+      renderGroceryList();
+    }
+
+    // ---------------------------------------------------------
+    // 5. MAIN TOP TAB NAVIGATION
+    // ---------------------------------------------------------
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const sections = {
+      rules: document.getElementById('sec-rules'),
+      meals: document.getElementById('sec-meals'),
+      matrix: document.getElementById('sec-matrix'),
+      health: document.getElementById('sec-health'),
+      science: document.getElementById('sec-science')
+    };
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        Object.entries(sections).forEach(([key, el]) => {
+          if (!el) return;
+          if (target === 'all' || target === key) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 6. INITIALIZE APP
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDayState();
+      syncDayTabsUI();
+      selectTimeline(0);
+      renderMealDays();
+      renderGroceryList();
+    });
+  </script>
+</body>
+</html>
